@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<title>dsh-boot-anim preview — light</title>
+<link rel="stylesheet" href="../runtime/boot.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #f6f7fb; }
+  #root { position: absolute; inset: 0; }
+  [data-dsh-boot] { padding: 48px; color: #98a0b3; font: 13px/1.8 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root"><div data-dsh-boot>deepseek harness · boot page</div></div>
+<script>
+  globalThis.__DSH_BOOT_ANIM__ = {
+    version: '0.1.0', enabled: true, preset: 'orbit', theme: 'light',
+    title: 'DeepSeek Harness', subtitle: '正在启动', accent: '', background: '',
+    minShowMs: 900, maxShowMs: 6000, fadeMs: 420, skipOnInteraction: true
+  };
+</script>
+<script src="../runtime/boot.js"></script>
+</body>
+</html>

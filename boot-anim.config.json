@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "preset": "orbit",
+  "theme": "auto",
+  "title": "DeepSeek Harness",
+  "subtitle": "正在启动",
+  "accent": "",
+  "background": "",
+  "minShowMs": 900,
+  "maxShowMs": 6000,
+  "fadeMs": 420,
+  "skipOnInteraction": true
+}

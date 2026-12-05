@@ -1,0 +1,346 @@
+/*
+ * dsh-boot-anim — 启动覆盖层的样式。
+ *
+ * 由宿主作为 { kind: 'style' } 注入行塞进 index.html 的 <head>。
+ * 只做一件事：在应用挂载之前占住视口，挂载后整层淡出并被移除。
+ *
+ * 约定：
+ *   - 所有颜色 / 时长都是 CSS 变量，运行时那一半按配置覆盖；
+ *   - 层级用 z-index 上限，压过桌面壳的原生启动页与任何弹层；
+ *   - 不用 filter / backdrop-filter（在低端 GPU 上叠满屏会很贵）；
+ *   - 只动 transform 与 opacity，保证合成层完成，不触发重排。
+ */
+
+.dshba-root {
+  --dshba-accent: #4d6bfe;
+  --dshba-bg: #0a0d14;
+  --dshba-fg: #e9edf7;
+  --dshba-dim: #77819a;
+  --dshba-track: rgba(255, 255, 255, 0.09);
+  --dshba-glow: rgba(77, 107, 254, 0.34);
+  --dshba-fade: 420ms;
+
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  background: var(--dshba-bg);
+  color: var(--dshba-fg);
+  opacity: 1;
+  transition: opacity var(--dshba-fade) ease;
+  contain: layout style paint;
+  color-scheme: dark;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 中心一层很淡的品牌色光晕，让纯色底不至于像"死屏"。 */
+.dshba-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(52% 46% at 50% 46%, var(--dshba-glow), transparent 72%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ── 浅色主题 ── */
+.dshba-root[data-theme="light"] {
+  --dshba-bg: #f6f7fb;
+  --dshba-fg: #14181f;
+  --dshba-dim: #6b7488;
+  --dshba-track: rgba(20, 24, 31, 0.1);
+  --dshba-glow: rgba(77, 107, 254, 0.15);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  .dshba-root[data-theme="auto"] {
+    --dshba-bg: #f6f7fb;
+    --dshba-fg: #14181f;
+    --dshba-dim: #6b7488;
+    --dshba-track: rgba(20, 24, 31, 0.1);
+    --dshba-glow: rgba(77, 107, 254, 0.15);
+    color-scheme: light;
+  }
+}
+
+/* ── 舞台 ── */
+.dshba-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  animation: dshba-stage-in 520ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ── 图形标记 ── */
+.dshba-mark {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+}
+
+.dshba-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+  animation: dshba-spin 1.4s linear infinite;
+}
+
+.dshba-ring-track {
+  fill: none;
+  stroke: var(--dshba-track);
+  stroke-width: 2;
+}
+
+/* 圆周长 2πr（r=50）≈ 314.16；画出 74，剩下的留给旋转制造"扫过"的感觉。 */
+.dshba-ring-arc {
+  fill: none;
+  stroke: var(--dshba-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 74 314.16;
+}
+
+.dshba-core {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--dshba-accent);
+  box-shadow: 0 0 18px 2px var(--dshba-glow);
+  animation: dshba-core-pulse 2s ease-in-out infinite;
+}
+
+/* 扩散光环：只在 pulse 预设里启用。 */
+.dshba-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: none;
+}
+
+.dshba-halo::before,
+.dshba-halo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--dshba-accent);
+  opacity: 0;
+}
+
+/* ── 标题（逐字入场） ── */
+.dshba-word {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  color: var(--dshba-fg);
+}
+
+.dshba-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: dshba-char-in 420ms cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* ── 副标题 ── */
+.dshba-sub {
+  margin-top: 12px;
+  font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: var(--dshba-dim);
+}
+
+/* ── 进度条（不确定态） ──
+ *
+ * 两层：一条常驻的品牌色暗轨 + 一段亮头扫过。
+ * 只用单层扫动的话，扫到右端之外的那一段周期里整条会是空的 ——
+ * 静帧/截图正好抓到那一刻就像坏了。暗轨保证任何一帧都有东西在。
+ */
+.dshba-bar {
+  position: relative;
+  margin-top: 22px;
+  width: 148px;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--dshba-track);
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--dshba-accent) 40%, transparent),
+    color-mix(in srgb, var(--dshba-accent) 12%, transparent)
+  );
+  overflow: hidden;
+}
+
+.dshba-bar > i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 42%;
+  border-radius: 2px;
+  background: var(--dshba-accent);
+  animation: dshba-sweep 1.25s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+
+/* ── 预设：pulse（脉冲扩散，无转环） ── */
+.dshba-root[data-preset="pulse"] .dshba-ring {
+  display: none;
+}
+
+.dshba-root[data-preset="pulse"] .dshba-halo {
+  display: block;
+}
+
+.dshba-root[data-preset="pulse"] .dshba-halo::before {
+  animation: dshba-halo-out 2.4s ease-out infinite;
+}
+
+.dshba-root[data-preset="pulse"] .dshba-halo::after {
+  animation: dshba-halo-out 2.4s ease-out 1.2s infinite;
+}
+
+.dshba-root[data-preset="pulse"] .dshba-stage {
+  animation-duration: 460ms;
+}
+
+/* ── 预设：minimal（只有小圆点 + 标题 + 进度条） ── */
+.dshba-root[data-preset="minimal"] .dshba-ring,
+.dshba-root[data-preset="minimal"] .dshba-halo {
+  display: none;
+}
+
+.dshba-root[data-preset="minimal"] .dshba-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.dshba-root[data-preset="minimal"] .dshba-core {
+  width: 8px;
+  height: 8px;
+}
+
+.dshba-root[data-preset="minimal"] .dshba-word {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+/* ── 关键帧 ── */
+@keyframes dshba-stage-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dshba-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dshba-core-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.82);
+    opacity: 0.72;
+  }
+}
+
+@keyframes dshba-char-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dshba-sweep {
+  0% {
+    transform: translateX(-100%) scaleX(0.5);
+  }
+  50% {
+    transform: translateX(140%) scaleX(1);
+  }
+  100% {
+    transform: translateX(260%) scaleX(0.5);
+  }
+}
+
+@keyframes dshba-halo-out {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+/*
+ * 减少动态效果：系统开了"减弱动态效果"就不播动画，只留静态标记 + 淡出。
+ * 这一层是给前庭功能敏感用户用的，不是可选装饰 —— 别删。
+ */
+@media (prefers-reduced-motion: reduce) {
+  .dshba-stage,
+  .dshba-ring,
+  .dshba-core,
+  .dshba-bar > i,
+  .dshba-halo::before,
+  .dshba-halo::after {
+    animation: none !important;
+  }
+
+  .dshba-ch {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 运行时判定为 reduce 时同样静音（覆盖系统媒体查询拿不到的场景）。 */
+.dshba-root[data-reduced="1"] .dshba-stage,
+.dshba-root[data-reduced="1"] .dshba-ring,
+.dshba-root[data-reduced="1"] .dshba-core,
+.dshba-root[data-reduced="1"] .dshba-bar > i,
+.dshba-root[data-reduced="1"] .dshba-halo::before,
+.dshba-root[data-reduced="1"] .dshba-halo::after {
+  animation: none !important;
+}
+
+.dshba-root[data-reduced="1"] .dshba-ch {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}

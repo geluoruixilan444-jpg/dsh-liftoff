@@ -1,0 +1,83 @@
+{
+  "name": "dsh-boot-anim",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness 的启动动画覆盖层：应用挂载前占住视口播一段轻量动画，挂载后整层淡出并被移除。零素材、零依赖、零构建。A zero-asset, zero-dependency boot animation overlay for DeepSeek Harness.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "runtime",
+    "docs",
+    "cordis.patch.yml",
+    "boot-anim.config.json",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0-0"
+    }
+  },
+  "dshhub": {
+    "schemaVersion": 1,
+    "displayName": "dsh-boot-anim",
+    "summary": "启动动画覆盖层：三种预设、可调时长与配色、点击即跳过，零素材零依赖。",
+    "categories": [
+      "Web UI",
+      "外观"
+    ],
+    "surfaces": [
+      "host",
+      "web"
+    ],
+    "capabilities": {
+      "provides": []
+    },
+    "compatibility": {
+      "dsh": ">=0.2.0-rc.1 <0.3.0-0",
+      "node": ">=22"
+    },
+    "permissions": {}
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "boot",
+    "boot-animation",
+    "splash",
+    "startup",
+    "launcher"
+  ],
+  "scripts": {
+    "test": "node --test test",
+    "check": "node --check index.js && node --check runtime/boot.js && node --check lib/config.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geluoruixilan444-jpg/dsh-boot-anim.git"
+  },
+  "homepage": "https://github.com/geluoruixilan444-jpg/dsh-boot-anim#readme",
+  "bugs": {
+    "url": "https://github.com/geluoruixilan444-jpg/dsh-boot-anim/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "MIT"
+}

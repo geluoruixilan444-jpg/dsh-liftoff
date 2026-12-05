@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<title>dsh-boot-anim preview — minimal</title>
+<link rel="stylesheet" href="../runtime/boot.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0d14; }
+  /* 模拟桌面壳的原生启动页：带 data-dsh-boot，此时"应用"还没挂载 */
+  #root { position: absolute; inset: 0; }
+  [data-dsh-boot] {
+    padding: 48px;
+    color: #4a5266;
+    font: 13px/1.8 system-ui, sans-serif;
+  }
+</style>
+</head>
+<body>
+<div id="root"><div data-dsh-boot>deepseek harness · boot page</div></div>
+<script>
+  globalThis.__DSH_BOOT_ANIM__ = {
+    version: '0.1.0',
+    enabled: true,
+    preset: 'minimal',
+    theme: 'dark',
+    title: '小志的工作台',
+    subtitle: '正在唤醒',
+    accent: '',
+    background: '',
+    minShowMs: 900,
+    maxShowMs: 6000,
+    fadeMs: 420,
+    skipOnInteraction: true
+  };
+</script>
+<script src="../runtime/boot.js"></script>
+</body>
+</html>
