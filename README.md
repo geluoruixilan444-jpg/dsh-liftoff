@@ -1,4 +1,4 @@
-# dsh-boot-anim
+# dsh-liftoff
 
 DeepSeek Harness 的**启动动画覆盖层**。
 
@@ -39,18 +39,18 @@ DeepSeek Harness 的**启动动画覆盖层**。
 
 ### 从 npm
 
-    dsh plugin --profile desktop add dsh-boot-anim
+    dsh plugin --profile desktop add dsh-liftoff
 
 ### 从 GitHub 直接装
 
-    dsh plugin --profile desktop add github:<你的用户名>/dsh-boot-anim
+    dsh plugin --profile desktop add github:<你的用户名>/dsh-liftoff
 
 > 从 git 安装时 pnpm 会拦下 prepare 脚本；本插件没有构建步骤，通常不受影响，
 > 如果被拦，按 pnpm 打印的那行把 key 加进 profile 的 pnpm-workspace.yaml 再重跑。
 
 ### 卸载
 
-    dsh plugin --profile desktop remove dsh-boot-anim
+    dsh plugin --profile desktop remove dsh-liftoff
 
 装完**刷新页面**即可，不需要重启 DSH。
 
@@ -60,8 +60,8 @@ DeepSeek Harness 的**启动动画覆盖层**。
 
 两层，后者覆盖前者：
 
-1. 包内默认：`boot-anim.config.json`
-2. 用户级覆盖：`$DSH_HOME/dsh-boot-anim.json`（Windows 一般是 `C:\Users\<你>\.dsh\dsh-boot-anim.json`）
+1. 包内默认：`liftoff.config.json`
+2. 用户级覆盖：`$DSH_HOME/dsh-liftoff.json`（Windows 一般是 `C:\Users\<你>\.dsh\dsh-liftoff.json`）
 
 用户级文件**只需要写想改的键**，其余沿用默认：
 
@@ -149,7 +149,7 @@ DSH 桌面壳的 `index.html` 是安装包里的静态 dist 直出，`webServer.
     runtime/boot.css        覆盖层样式
     runtime/boot.js         浏览器运行时
     cordis.patch.yml        bundle patch 层
-    boot-anim.config.json   默认配置
+    liftoff.config.json   默认配置
 
 ## License
 

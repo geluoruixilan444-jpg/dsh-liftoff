@@ -1,5 +1,5 @@
 /*
- * dsh-boot-anim — 注入到 index.html 的浏览器运行时。
+ * dsh-liftoff — 注入到 index.html 的浏览器运行时。
  *
  * 这个文件是**脚本文本**，不是模块：宿主把它整个读出来，作为一个
  * { kind: 'script', placement: 'body' } 的结构化注入行塞进 index.html。
@@ -20,16 +20,16 @@
 ;(function (global) {
   'use strict'
 
-  var NS = '__DSH_BOOT_ANIM__'
+  var NS = '__DSH_LIFTOFF__'
 
   // 只跑一次：重复注入行、重复挂载都安全忽略。
-  if (global.__DSH_BOOT_ANIM_STARTED__ === true) return
+  if (global.__DSH_LIFTOFF_STARTED__ === true) return
   var raw = global[NS]
   if (raw === null || typeof raw !== 'object') return
   var doc = global.document
   if (doc === null || typeof doc !== 'object') return
   if (typeof doc.createElement !== 'function') return
-  global.__DSH_BOOT_ANIM_STARTED__ = true
+  global.__DSH_LIFTOFF_STARTED__ = true
 
   var PRESETS = ['orbit', 'pulse', 'minimal']
 
@@ -99,7 +99,7 @@
     return id
   }
 
-  /** 对外的诊断/控制面：window.__DSH_BOOT_ANIM__。 */
+  /** 对外的诊断/控制面：window.__DSH_LIFTOFF__。 */
   var api = {
     version: cfg.version,
     config: cfg,
@@ -129,40 +129,40 @@
   /** 建 DOM。只有静态标记走 innerHTML，用户文本一律 textContent。 */
   function build(reduced) {
     var el = doc.createElement('div')
-    el.className = 'dshba-root'
-    el.setAttribute('data-dsh-boot-anim', cfg.version)
+    el.className = 'dshl-root'
+    el.setAttribute('data-dsh-liftoff', cfg.version)
     el.setAttribute('data-preset', cfg.preset)
     el.setAttribute('data-theme', cfg.theme)
     el.setAttribute('data-state', 'shown')
     el.setAttribute('role', 'dialog')
     el.setAttribute('aria-label', '启动动画')
     el.setAttribute('aria-busy', 'true')
-    el.style.setProperty('--dshba-fade', cfg.fadeMs + 'ms')
-    if (cfg.accent.length > 0) el.style.setProperty('--dshba-accent', cfg.accent)
-    if (cfg.background.length > 0) el.style.setProperty('--dshba-bg', cfg.background)
+    el.style.setProperty('--dshl-fade', cfg.fadeMs + 'ms')
+    if (cfg.accent.length > 0) el.style.setProperty('--dshl-accent', cfg.accent)
+    if (cfg.background.length > 0) el.style.setProperty('--dshl-bg', cfg.background)
     if (reduced) el.setAttribute('data-reduced', '1')
 
     var stage = doc.createElement('div')
-    stage.className = 'dshba-stage'
+    stage.className = 'dshl-stage'
 
     var mark = doc.createElement('div')
-    mark.className = 'dshba-mark'
+    mark.className = 'dshl-mark'
     mark.innerHTML =
-      '<svg class="dshba-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
-      '<circle class="dshba-ring-track" cx="60" cy="60" r="50"></circle>' +
-      '<circle class="dshba-ring-arc" cx="60" cy="60" r="50"></circle>' +
+      '<svg class="dshl-ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">' +
+      '<circle class="dshl-ring-track" cx="60" cy="60" r="50"></circle>' +
+      '<circle class="dshl-ring-arc" cx="60" cy="60" r="50"></circle>' +
       '</svg>' +
-      '<span class="dshba-halo" aria-hidden="true"></span>' +
-      '<span class="dshba-core" aria-hidden="true"></span>'
+      '<span class="dshl-halo" aria-hidden="true"></span>' +
+      '<span class="dshl-core" aria-hidden="true"></span>'
 
     var word = doc.createElement('div')
-    word.className = 'dshba-word'
+    word.className = 'dshl-word'
     word.setAttribute('aria-hidden', 'true')
     // 逐字入场：只对短标题做，否则 DOM 节点太多反而卡。
     if (!reduced && cfg.title.length <= 32) {
       for (var i = 0; i < cfg.title.length; i += 1) {
         var ch = doc.createElement('span')
-        ch.className = 'dshba-ch'
+        ch.className = 'dshl-ch'
         ch.style.animationDelay = 180 + i * 42 + 'ms'
         ch.textContent = cfg.title.charAt(i) === ' ' ? '\u00a0' : cfg.title.charAt(i)
         word.appendChild(ch)
@@ -172,11 +172,11 @@
     }
 
     var sub = doc.createElement('div')
-    sub.className = 'dshba-sub'
+    sub.className = 'dshl-sub'
     sub.textContent = cfg.subtitle
 
     var bar = doc.createElement('div')
-    bar.className = 'dshba-bar'
+    bar.className = 'dshl-bar'
     bar.setAttribute('aria-hidden', 'true')
     bar.appendChild(doc.createElement('i'))
 

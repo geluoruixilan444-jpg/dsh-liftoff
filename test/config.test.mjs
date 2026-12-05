@@ -18,11 +18,11 @@ const PACKAGE_ROOT = fileURLToPath(new URL('..', import.meta.url))
 
 /** 造一个临时 DSH_HOME。 */
 function tempHome() {
-  return fs.mkdtempSync(path.join(os.tmpdir(), 'dshba-'))
+  return fs.mkdtempSync(path.join(os.tmpdir(), 'dshl-'))
 }
 
 test('包内默认配置与 DEFAULTS 一致', () => {
-  const file = path.join(PACKAGE_ROOT, 'boot-anim.config.json')
+  const file = path.join(PACKAGE_ROOT, 'liftoff.config.json')
   const onDisk = JSON.parse(fs.readFileSync(file, 'utf8'))
   assert.deepEqual(onDisk, { ...DEFAULTS })
 })
@@ -38,7 +38,7 @@ test('无覆盖文件时返回包内默认值', () => {
 
 test('用户级覆盖只改它写明的键', () => {
   const home = tempHome()
-  fs.writeFileSync(path.join(home, 'dsh-boot-anim.json'), JSON.stringify({ preset: 'pulse', title: '自留地' }))
+  fs.writeFileSync(path.join(home, 'dsh-liftoff.json'), JSON.stringify({ preset: 'pulse', title: '自留地' }))
   const { client } = loadConfig({ packageRoot: PACKAGE_ROOT, homeDir: home, version: '1.0.0' })
   assert.equal(client.preset, 'pulse')
   assert.equal(client.title, '自留地')
@@ -47,7 +47,7 @@ test('用户级覆盖只改它写明的键', () => {
 
 test('带 BOM 的配置文件也能读（Windows 记事本场景）', () => {
   const home = tempHome()
-  fs.writeFileSync(path.join(home, 'dsh-boot-anim.json'), '\ufeff' + JSON.stringify({ enabled: false }))
+  fs.writeFileSync(path.join(home, 'dsh-liftoff.json'), '\ufeff' + JSON.stringify({ enabled: false }))
   const { client, warnings } = loadConfig({ packageRoot: PACKAGE_ROOT, homeDir: home, version: '1.0.0' })
   assert.equal(warnings.length, 0)
   assert.equal(client.enabled, false)
@@ -55,10 +55,10 @@ test('带 BOM 的配置文件也能读（Windows 记事本场景）', () => {
 
 test('坏 JSON 只记 warning 并回退默认值', () => {
   const home = tempHome()
-  fs.writeFileSync(path.join(home, 'dsh-boot-anim.json'), '{ 这不是 JSON')
+  fs.writeFileSync(path.join(home, 'dsh-liftoff.json'), '{ 这不是 JSON')
   const { client, warnings } = loadConfig({ packageRoot: PACKAGE_ROOT, homeDir: home, version: '1.0.0' })
   assert.equal(warnings.length, 1)
-  assert.match(warnings[0], /dsh-boot-anim\.json/)
+  assert.match(warnings[0], /dsh-liftoff\.json/)
   assert.equal(client.preset, DEFAULTS.preset)
 })
 

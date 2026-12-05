@@ -1,5 +1,5 @@
 /**
- * dsh-boot-anim —— 宿主半边。
+ * dsh-liftoff —— 宿主半边。
  *
  * 只做一件事：向 webserver/index-inject 贡献两行结构化注入（样式 + 运行时脚本），
  * 它们在页面加载时把启动动画覆盖层挂到 body 上，应用挂载后整层淡出并被移除。
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 import { loadConfig, resolveDshHome, describe } from './lib/config.js'
 
 /** Cordis 诊断用的插件名。 */
-export const name = 'boot-anim'
+export const name = 'liftoff'
 
 /** 没有必需服务：注入行必须是同步注册的，不能等任何服务就绪。 */
 export const inject = []
@@ -35,7 +35,7 @@ export const inject = []
 const RUNTIME_DIR = 'runtime'
 
 /** 页面侧读取部署期配置用的全局名。 */
-const BOOTSTRAP_GLOBAL = '__DSH_BOOT_ANIM__'
+const BOOTSTRAP_GLOBAL = '__DSH_LIFTOFF__'
 
 /** 包根：注入行要按绝对路径读 runtime/ 下的两个文本文件。 */
 const PACKAGE_ROOT = fileURLToPath(new URL('.', import.meta.url))

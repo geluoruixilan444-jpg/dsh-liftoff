@@ -30,9 +30,9 @@ function fakeCtx() {
 
 /** 在隔离的 DSH_HOME 下跑一次 apply，并把注入表拿回来。 */
 async function collectRows(overlay = null) {
-  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'dshba-inj-'))
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'dshl-inj-'))
   if (overlay !== null) {
-    fs.writeFileSync(path.join(home, 'dsh-boot-anim.json'), JSON.stringify(overlay))
+    fs.writeFileSync(path.join(home, 'dsh-liftoff.json'), JSON.stringify(overlay))
   }
   const prev = process.env.DSH_HOME
   process.env.DSH_HOME = home
@@ -53,7 +53,7 @@ async function collectRows(overlay = null) {
 
 test('插件导出 name 与 inject', async () => {
   const { mod } = await collectRows()
-  assert.equal(mod.name, 'boot-anim')
+  assert.equal(mod.name, 'liftoff')
   assert.deepEqual(mod.inject, [], 'inject 必须为空：apply 不能等任何服务')
 })
 
@@ -63,14 +63,14 @@ test('注入两行，style 在 script 之前，目标值是数组', async () => 
   assert.equal(table[0].kind, 'style')
   assert.equal(table[1].kind, 'script')
   assert.equal(typeof table[0].text, 'string')
-  assert.ok(table[0].text.includes('.dshba-root'), '样式里应当有覆盖层根选择器')
+  assert.ok(table[0].text.includes('.dshl-root'), '样式里应当有覆盖层根选择器')
 })
 
 test('脚本行放在 body 里且带配置引导', async () => {
   const { table } = await collectRows()
   assert.equal(table[1].placement, 'body')
-  assert.ok(table[1].text.startsWith('globalThis.__DSH_BOOT_ANIM__='), '第一句必须是配置引导')
-  assert.ok(table[1].text.includes('__DSH_BOOT_ANIM_STARTED__'), '运行时要带重入守卫')
+  assert.ok(table[1].text.startsWith('globalThis.__DSH_LIFTOFF__='), '第一句必须是配置引导')
+  assert.ok(table[1].text.includes('__DSH_LIFTOFF_STARTED__'), '运行时要带重入守卫')
 })
 
 test('绝不使用 script-src（失败会打掉启动握手）', async () => {
@@ -106,7 +106,7 @@ test('bundle patch 的 name 与包名一致，且指向真实文件', () => {
 test('files 白名单覆盖所有运行期文件', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(PACKAGE_ROOT, 'package.json'), 'utf8'))
   const files = pkg.files
-  for (const required of ['index.js', 'lib', 'runtime', 'cordis.patch.yml', 'boot-anim.config.json']) {
+  for (const required of ['index.js', 'lib', 'runtime', 'cordis.patch.yml', 'liftoff.config.json']) {
     assert.ok(files.includes(required), 'files 缺少 ' + required)
   }
   assert.equal('./' + pkg.main, pkg.exports['.'], 'main 与 exports 必须指向同一入口')

@@ -1,4 +1,4 @@
-# dsh-boot-anim
+# dsh-liftoff
 
 A **boot animation overlay** for DeepSeek Harness.
 
@@ -32,16 +32,16 @@ Light/dark follows the system theme, or force it with `theme`.
 
 Requires DSH >= 0.2.0-rc.1.
 
-    dsh plugin --profile desktop add dsh-boot-anim
+    dsh plugin --profile desktop add dsh-liftoff
     # or
-    dsh plugin --profile desktop add github:<you>/dsh-boot-anim
+    dsh plugin --profile desktop add github:<you>/dsh-liftoff
 
-Refresh the page afterwards — no restart needed. Uninstall with `remove dsh-boot-anim`.
+Refresh the page afterwards — no restart needed. Uninstall with `remove dsh-liftoff`.
 
 ## Configure
 
-Package defaults live in `boot-anim.config.json`; override any subset in
-`$DSH_HOME/dsh-boot-anim.json` (e.g. `C:\Users\<you>\.dsh\dsh-boot-anim.json`):
+Package defaults live in `liftoff.config.json`; override any subset in
+`$DSH_HOME/dsh-liftoff.json` (e.g. `C:\Users\<you>\.dsh\dsh-liftoff.json`):
 
     {
       "preset": "pulse",

@@ -1,5 +1,5 @@
 {
-  "name": "dsh-boot-anim",
+  "name": "dsh-liftoff",
   "version": "0.1.0",
   "description": "DeepSeek Harness 的启动动画覆盖层：应用挂载前占住视口播一段轻量动画，挂载后整层淡出并被移除。零素材、零依赖、零构建。A zero-asset, zero-dependency boot animation overlay for DeepSeek Harness.",
   "type": "module",
@@ -15,7 +15,7 @@
     "runtime",
     "docs",
     "cordis.patch.yml",
-    "boot-anim.config.json",
+    "liftoff.config.json",
     "README.md",
     "README.en.md",
     "LICENSE"
@@ -30,7 +30,7 @@
   },
   "dshhub": {
     "schemaVersion": 1,
-    "displayName": "dsh-boot-anim",
+    "displayName": "dsh-liftoff",
     "summary": "启动动画覆盖层：三种预设、可调时长与配色、点击即跳过，零素材零依赖。",
     "categories": [
       "Web UI",
@@ -59,6 +59,7 @@
     "cordis",
     "boot",
     "boot-animation",
+    "liftoff",
     "splash",
     "startup",
     "launcher"
@@ -69,11 +70,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/geluoruixilan444-jpg/dsh-boot-anim.git"
+    "url": "git+https://github.com/geluoruixilan444-jpg/dsh-liftoff.git"
   },
-  "homepage": "https://github.com/geluoruixilan444-jpg/dsh-boot-anim#readme",
+  "homepage": "https://github.com/geluoruixilan444-jpg/dsh-liftoff#readme",
   "bugs": {
-    "url": "https://github.com/geluoruixilan444-jpg/dsh-boot-anim/issues"
+    "url": "https://github.com/geluoruixilan444-jpg/dsh-liftoff/issues"
   },
   "publishConfig": {
     "access": "public",

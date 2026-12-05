@@ -1,4 +1,4 @@
-# dsh-boot-anim 的 bundle patch 层。
+# dsh-liftoff 的 bundle patch 层。
 #
 # package.json 的  dsh.bundle.patch  指向这个文件：DSH 的 loader 会把它插进 profile
 # 的组合树（在 bundle 层之后、用户自己的 cordis.patch.yml 之前）。
@@ -8,8 +8,8 @@
 #   2. name 必须与安装的包名完全一致，否则 loader 只 warn 然后跳过这一行 ——
 #      表现就是"插件装上了但没生效、也不报错"，很难查。
 #   3. 这里刻意不写 config：config 是整行替换而不是深合并。所有可调项走
-#      boot-anim.config.json（包内默认）或 $DSH_HOME/dsh-boot-anim.json（用户级），
+#      liftoff.config.json（包内默认）或 $DSH_HOME/dsh-liftoff.json（用户级），
 #      改完刷新页面即生效，不必重建产物、不必重启 DSH。
 - insert:
-    - id: dsh-boot-anim
-      name: dsh-boot-anim
+    - id: dsh-liftoff
+      name: dsh-liftoff
